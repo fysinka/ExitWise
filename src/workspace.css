@@ -1,0 +1,342 @@
+/* ExitWise: warm drafting desk, forest navigation, and an isolated dark drawing surface. */
+@media screen {
+  body {
+    background: #eeefe8;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .app-header {
+    --line: #496357;
+    background: #142f27;
+    color: #f8faf1;
+    min-height: 62px;
+    padding-inline: clamp(12px, 2vw, 30px);
+  }
+  .app-header .brand-mark { color: #b6ebc9; border-color: #658579; }
+  .app-header .sub { color: #c5d5c9; }
+  .app-header .pill.ok { color: #b6ebc9; }
+  .app-header #openProject { background: #254136; color: #f8faf1; }
+  .app-header #saveProject { background: #d5ebaa; border-color: #d5ebaa; color: #1c341f; }
+  .app-header .app-menu > summary { background: #254136; color: #f8faf1; }
+  .app-nav {
+    background: #203a30;
+    border-bottom: 1px solid #456054;
+    padding-inline: clamp(10px, 2vw, 30px);
+    gap: 4px;
+  }
+  .app-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-inline: 14px;
+    color: #d7e3da;
+  }
+  .app-nav .nav-link svg { fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .app-nav .nav-link.active { color: #e0f0bc; border-bottom-color: #c4e197; }
+  .app-nav .nav-link:hover:not(:disabled) { background: #2c483c; border-bottom-color: #c4e197; }
+  .app-nav :focus-visible { outline-color: #c4e197; outline-offset: -3px; }
+
+  #appMain {
+    --bg: #eeefe8;
+    --panel: #fffef8;
+    --panel2: #f3f3eb;
+    --panel3: #f8f8f1;
+    --line: #d0d7cc;
+    --line2: #a2b0a3;
+    --txt: #253930;
+    --muted: #52655b;
+    --cyan: #207054;
+    --green: #287045;
+    --red: #a33236;
+    --amber: #805600;
+    --ui-radius: 6px;
+    color: var(--txt);
+    color-scheme: light;
+    gap: clamp(8px, 1.3vw, 18px);
+    padding: clamp(8px, 1.3vw, 18px);
+  }
+  #appMain .panel { padding: 0 11px 11px; background: var(--panel); }
+  .panel-title {
+    padding: 12px 11px;
+    margin: 0 -11px 10px;
+    background: #e2e9df;
+    border-bottom: 1px solid var(--line);
+    color: #314b3c;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  #appMain[data-page="reports"] .scenario-panel-title,
+  #appMain:not([data-page="reports"]) .report-panel-title { display: none; }
+  #appMain .panel h3 { color: var(--txt); }
+  #appMain .group-fold { color: var(--txt); background: #f0f2e9; border-color: transparent; padding: 8px; }
+  #appMain .group-fold::after { color: #4a695c; }
+  #appMain .group-fold:hover:not(:disabled) { background: #e5ede2; border-color: #a2b0a3; }
+  #appMain .tool-category .tool { background: transparent; color: var(--txt); }
+  #appMain .tool-category .tool.active, #appMain .tool-category .tool:hover:not(:disabled) {
+    background: #dcecdf;
+    border-color: #a2bfae;
+  }
+  #appMain :is(input, select, textarea) { background: #fffef8; color: var(--txt); border-color: #a2b0a3; }
+  #appMain button.primary { background: #1b684e; color: #fffef8; border-color: #1b684e; }
+  #appMain button.danger { background: #fff3ee; color: #932e32; border-color: #d8a49d; }
+  #appMain button:disabled { opacity: .58; }
+  #appMain .toolbar { background: var(--panel); padding: 8px; gap: 6px 9px; }
+  #appMain .toolbar .right { gap: 7px; }
+  #appMain .toolbar .pill { background: #eff2e9; }
+  #appMain .toolbar .left, #appMain .toolbar .mid { flex: 1 1 auto; }
+  #floorTitle { overflow-wrap: anywhere; }
+  #appMain .workspace { padding: 2px; scrollbar-color: #a2b0a3 #eeefe8; }
+  #appMain .project-start { padding: 4px 0 8px; gap: 8px; }
+  .project-start h1 {
+    font: 600 clamp(22px, 2.45vw, 32px)/1.08 Georgia, "Times New Roman", serif;
+    letter-spacing: -.03em;
+  }
+  #appMain #loadSample { background: #dcecdf; color: #21523b; border-color: #a2bfae; }
+  #appMain #openLibrary { background: #fffef8; }
+  #appMain .mini-toolbar {
+    width: 100%;
+    background: #e1e7dd;
+    border: 1px solid var(--line);
+    padding: 4px;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: -8px;
+  }
+  #appMain .mini-tool { background: #f8f9f1; color: #304c3c; border-color: #c5d2c6; }
+  #appMain .mini-tool.active { background: #28694f; border-color: #28694f; color: #fffef8; }
+  #appMain .canvaswrap {
+    --cyan: #42d3c5;
+    background: #10231f;
+    border-color: #416157;
+    border-radius: 0 0 6px 6px;
+  }
+  #grid path { stroke: #29433a; }
+  #appMain .canvasnote, #appMain .coords {
+    border-color: #526c60; background: #162b24; color: #cee2d7;
+  }
+  #appMain .plan-start-inner {
+    display: flex; align-items: center; gap: clamp(12px, 2vw, 26px);
+    padding: clamp(12px, 2vw, 24px);
+    width: min(100%, 475px);
+    text-align: left;
+    color: #eff8ed;
+    background: #1b332a;
+    border-color: #668175;
+  }
+  #appMain .plan-start-mark { flex: 0 1 124px; width: 100%; min-width: 0; max-width: 124px; height: auto; margin: 0; color: #a2beac; }
+  .plan-start-copy { min-width: 0; }
+  #appMain .plan-start h2 { font: 600 clamp(20px, 2.2vw, 30px)/1.12 Georgia, "Times New Roman", serif; }
+  #appMain .plan-start p { color: #c2d8ca; }
+  #appMain .plan-start button { background: #e1efca; border-color: #e1efca; color: #1e3d2b; }
+  #appMain .plan-start button:hover:not(:disabled) { border-color: #a1d7b5; }
+  #appMain .plan-key { background: #e3e9df; padding: 7px 8px; border-radius: 4px; }
+  #appMain .bottomstats { background: #fcfcf5; }
+  #appMain .stat .n { font-family: "Cascadia Mono", Consolas, monospace; color: #254738; }
+  #appMain .stat:has(#sSafe) { background: #e6f1e4; }
+  #appMain :is(.log, .file-row, .material-details, .validator-item, .tracking-panel, .material-guide, .scenario-event-readout) {
+    color: var(--txt); background: #f3f5ec; border-color: var(--line);
+  }
+  #appMain .material-factors,
+  #appMain #disasterScenarioSettings .scenario-control-status { color: var(--muted); }
+  #appMain .spread-alert, #appMain .spread-list li.exit span { color: #805600; }
+  #appMain .progress { background: #e4eae0; }
+  #appMain .scenario.selected, #appMain #disasterScenarioSettings .scenario-settings-card { background: #e6efe3; }
+  #appMain #disasterScenarioSettings :is(button, .scenario-help-panel, .scenario-info-toggle) {
+    background: #f7faf3; border-color: #8da99a; color: #275540;
+  }
+  #appMain :is(.warn-list, .badge.bad, .spread-head, .spread-list li.reached, .spread-list li.reached em, .spread-note, #compareBox td.bad) { color: #983936; }
+  #appMain :is(.badge.ok, .badge.done, .warn-list .okline, #compareBox td.good) { color: #2a6744; }
+  #appMain .route-table td, #appMain .route-table th { border-color: var(--line); }
+  #appMain .route-table tr.clickable:hover td { background: #e1eee0; }
+  #appMain .sim-chart { --muted: #a9beb7; background: #19322a; color: #f8faf1; }
+}
+@media screen and (max-width: 690px) {
+  .app-nav .nav-link { gap: 4px; padding-inline: 7px; font-size: 12px; }
+  .app-nav .nav-link svg { width: 13px; }
+  #appMain .workspace { padding: 1px; }
+  #appMain .plan-start-mark { max-width: 68px; }
+  #appMain .plan-start-inner { gap: 10px; }
+}
+
+/* Plan workbench: shared controls move into these slots only in the Plan view. */
+.plan-board { display: contents; }
+.plan-dock, #planInspector, .plan-nav-slot:empty { display: none; }
+@media screen {
+  body:has(> #appMain[data-page="project"]) { grid-template-rows: auto minmax(0, 1fr); }
+  .app-header:has(.plan-nav-slot nav) { gap: 6px 14px; min-height: 56px; padding-block: 6px; }
+  .app-header:has(.plan-nav-slot nav) .brand { flex: 1 1 115px; }
+  .plan-nav-slot > .app-nav { background: transparent; border: 0; padding: 0; }
+  .plan-nav-slot .nav-link { min-height: 36px; }
+  #appMain[data-page="project"] {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) clamp(230px, 22vw, 305px);
+    gap: 10px;
+    padding: 10px;
+  }
+  #appMain[data-page="project"] > .workspace { grid-area: 1 / 1; }
+  #appMain[data-page="project"] > #planInspector { display: block; grid-area: 1 / 2; min-width: 0; }
+  #appMain[data-page="project"].panel-collapsed { grid-template-columns: minmax(0, 1fr); }
+  #appMain[data-page="project"].panel-collapsed > #planInspector { display: none; }
+  #appMain[data-page="project"] > #planPanel {
+    display: none;
+    position: absolute;
+    inset: 54px auto auto 10px;
+    width: min(290px, calc(100% - 20px));
+    max-height: min(75vh, 650px);
+    z-index: 9;
+    box-shadow: 0 10px 22px #19332228;
+  }
+  #appMain[data-page="project"].plan-tools-open > #planPanel { display: block; overflow: auto; }
+  #appMain[data-page="project"] #jumpToPanel,
+  #appMain[data-page="project"] #toggleWorkPanel { display: inline-block; }
+  #appMain[data-page="project"] button[aria-expanded="true"]:is(#jumpToPanel, #toggleWorkPanel) {
+    background: #e2ede0;
+    border-color: #96b4a2;
+  }
+  #appMain[data-page="project"] .workspace { gap: 6px; }
+  #appMain[data-page="project"] .project-start { display: flex; align-items: center; gap: 8px 16px; padding: 0; }
+  #appMain[data-page="project"] .project-start h1 { font-size: clamp(19px, 2vw, 26px); }
+  #appMain[data-page="project"] .toolbar { padding: 4px 6px; }
+  #appMain[data-page="project"] .toolbar .left { flex-basis: auto; }
+  #appMain[data-page="project"] .plan-board {
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: 44px minmax(0, 1fr);
+    grid-template-rows: minmax(285px, 1fr);
+    min-height: 285px;
+  }
+  #appMain[data-page="project"] #miniToolbar {
+    width: auto;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    border-radius: 6px 0 0 6px;
+    flex-direction: column;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+  #appMain[data-page="project"] #miniToolbar .mini-tool { width: 100%; min-width: 0; }
+  #appMain[data-page="project"] .canvaswrap { border-radius: 0 6px 6px 0; min-height: 0; height: auto; }
+  #appMain[data-page="project"] #grid path { stroke: #203831; }
+  #appMain[data-page="project"] #floor .object[data-type="wall"] line { filter: drop-shadow(0 0 .6px #c7e9dd); }
+  #appMain[data-page="project"] #floor .object.selected > :is(rect, circle, line) { stroke: #99f2de !important; }
+  #appMain[data-page="project"] #floor .plan-warning { fill: #ff9b89; font-weight: 700; }
+  #appMain[data-page="project"].plan-overview #floor .plan-secondary { display: none; }
+  #appMain[data-page="project"].plan-overview #floor .plan-name { font-size: 15px; }
+  #appMain[data-page="project"] .plan-dock {
+    display: grid; gap: 4px; padding: 5px 8px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--ui-radius);
+  }
+  .plan-dock-main { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; }
+  .plan-dock [data-plan-control="floor"] { display: flex; align-items: center; gap: 6px; }
+  .plan-dock label { margin: 0; }
+  .plan-dock select { width: auto; max-width: min(36vw, 200px); }
+  .plan-dock [data-plan-control="simulation"] {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px;
+  }
+  .plan-dock #run { min-width: 162px; padding: 6px 8px; font-size: 12px; }
+  .plan-replay { min-height: 38px; }
+  .plan-replay [data-plan-control="replay"] { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .plan-replay #replayRange { flex: 1 1 95px; width: auto; }
+  .plan-replay .replay-row { margin: 0; }
+  .plan-replay .plan-replay-idle { margin: 0; padding: 8px 0 0; }
+  #appMain:not(.has-replay) .plan-replay [data-plan-slot="replay"],
+  #appMain.has-replay .plan-replay-idle { display: none; }
+  #appMain[data-page="project"] .workspace-status { padding-top: 3px; }
+  #planInspector .object-floor { margin: 2px 0 0; }
+  #planInspector .group { border-bottom: 0; }
+  #planInspector fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+  #appMain[data-page="project"] :focus-visible { outline-offset: 2px; }
+  #appMain[data-page="project"] .canvaswrap :focus-visible { outline-color: #99f2de; }
+}
+@media screen and (max-width: 900px) {
+  .plan-nav-slot { order: 4; flex-basis: 100%; }
+  #appMain[data-page="project"] { grid-template-columns: minmax(0, 1fr); }
+  #appMain[data-page="project"] > #planInspector {
+    grid-area: auto;
+    position: absolute;
+    z-index: 8;
+    inset: 54px 10px auto auto;
+    width: min(285px, calc(100% - 20px));
+    max-height: min(70vh, 600px);
+    overflow: auto;
+    box-shadow: 0 10px 22px #19332228;
+  }
+}
+@media screen and (max-width: 690px) {
+  #appMain[data-page="project"] .plan-board { grid-template-rows: clamp(260px, 48vh, 430px); }
+  .plan-dock [data-plan-control="simulation"] { width: 100%; }
+  .plan-replay { min-height: 80px; }
+  .plan-replay .replay-row { flex-wrap: wrap; }
+  .plan-replay #replayTime { flex-basis: 100%; }
+}
+
+@media screen {
+  #themeToggle { background: #254136; color: #f8faf1; }
+  #themeToggle[aria-pressed="true"] { background: #d5ebaa; border-color: #d5ebaa; color: #1c341f; }
+
+  html[data-theme="dark"] body { background: #111c19; }
+  html[data-theme="dark"] #appMain {
+    --bg: #111c19;
+    --panel: #1a2924;
+    --panel2: #253830;
+    --panel3: #1e3028;
+    --line: #3b5549;
+    --line2: #688779;
+    --txt: #ecf5ec;
+    --muted: #b5cbbf;
+    --cyan: #87ddbb;
+    --green: #8cdbac;
+    --red: #ffaaa1;
+    --amber: #efc475;
+    color-scheme: dark;
+  }
+  html[data-theme="dark"] #appMain .workspace { scrollbar-color: var(--line2) var(--bg); }
+  html[data-theme="dark"] #appMain .panel-title,
+  html[data-theme="dark"] #appMain :is(.group-fold, .toolbar .pill, .mini-toolbar, .plan-key) {
+    background: var(--panel2);
+    color: var(--txt);
+  }
+  html[data-theme="dark"] #appMain .group-fold::after { color: var(--cyan); }
+  html[data-theme="dark"] #appMain :is(.group-fold:hover:not(:disabled), .tool-category .tool.active, .tool-category .tool:hover:not(:disabled)),
+  html[data-theme="dark"] #appMain button[aria-expanded="true"]:is(#jumpToPanel, #toggleWorkPanel) {
+    background: #2e4b3e;
+    border-color: var(--line2);
+  }
+  html[data-theme="dark"] #appMain :is(input, select, textarea, #openLibrary, .mini-tool) {
+    background: var(--panel3);
+    color: var(--txt);
+    border-color: var(--line2);
+  }
+  html[data-theme="dark"] #appMain :is(button.primary, #loadSample, .mini-tool.active) {
+    background: #94dabb;
+    border-color: #94dabb;
+    color: #152e25;
+  }
+  html[data-theme="dark"] #appMain button.danger {
+    background: #482a2a;
+    border-color: #a46761;
+    color: var(--red);
+  }
+  html[data-theme="dark"] #appMain :is(.bottomstats, .log, .file-row, .material-details, .validator-item, .tracking-panel, .material-guide, .scenario-event-readout) {
+    background: var(--panel);
+    color: var(--txt);
+  }
+  html[data-theme="dark"] #appMain .stat .n { color: var(--txt); }
+  html[data-theme="dark"] #appMain :is(.stat:has(#sSafe), .scenario.selected, #disasterScenarioSettings .scenario-settings-card, .route-table tr.clickable:hover td) {
+    background: #253f34;
+  }
+  html[data-theme="dark"] #appMain #disasterScenarioSettings :is(button, .scenario-help-panel, .scenario-info-toggle) {
+    background: var(--panel3);
+    border-color: var(--line2);
+    color: var(--txt);
+  }
+  html[data-theme="dark"] #appMain :is(.warn-list, .spread-alert, .spread-list li.exit span) { color: var(--amber); }
+  html[data-theme="dark"] #appMain :is(.badge.bad, .spread-head, .spread-list li.reached, .spread-list li.reached em, .spread-note, #compareBox td.bad) { color: var(--red); }
+  html[data-theme="dark"] #appMain :is(.badge.ok, .badge.done, .warn-list .okline, #compareBox td.good) { color: var(--green); }
+  html[data-theme="dark"] #appMain .progress { background: var(--panel2); }
+}
+
+#appMain #simulationSound[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
